@@ -1,0 +1,26 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Maven
+**/target/
+
+# Java
+*.class
+
+# Logs
+*.log
+
+# Configurações locais
+application-local.yml
+
+
+# Configurações locais
+application.yml
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# dados banco de dados
+.resources
