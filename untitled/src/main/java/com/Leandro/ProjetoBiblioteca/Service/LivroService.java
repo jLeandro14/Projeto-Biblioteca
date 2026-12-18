@@ -7,6 +7,7 @@ import com.Leandro.ProjetoBiblioteca.Repository.RepositoryLivro;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class LivroService {
@@ -40,13 +41,13 @@ public class LivroService {
     */
 
             //verifica titulo
-            Livro duplicado = repositoryLivro.buscarTitulo(livro.getTitulo());
+            Optional<Livro> livroDuplicado = jpaLivro.findByTitulo(livro.getTitulo());
 
-            if (duplicado != null){
-                throw new ErroValorNaoEncontrado("dddd");
+            if (livroDuplicado != null){
+                throw new ErroValorNaoEncontrado("Titulo já existente");
             }
 
-            repositoryLivro.salvar(livro);
+            jpaLivro.save(livro);
             return livro;
         }
 
@@ -62,11 +63,11 @@ public class LivroService {
             throw new ErroValorNaoEncontrado("Livro não encontrado");
         }*/
 
-        Livro existe = repositoryLivro.buscarPorId(id);
-
-        if (existe == null){
-            throw new ErroValorNaoEncontrado("Por favor, verifique o id");
+        if (!jpaLivro.existsById((long) id)) {
+            throw new RuntimeException("Livro não encontrado");
         }
+
+        jpaLivro.deleteById((long) id);
 
     }
 
