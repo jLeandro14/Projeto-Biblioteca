@@ -8,10 +8,11 @@ import jakarta.persistence.Table;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "livros")
+@Table(name = "livro")
 public class Livro {
 
     @Id
+    @GeneretedValue(strategy = GenerationValue.IDENTITY)
     @Column
     private int id;
 
