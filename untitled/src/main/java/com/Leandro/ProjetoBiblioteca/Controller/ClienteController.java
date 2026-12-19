@@ -1,4 +1,4 @@
-package com.Leandro.ProjetoBiblioteca;
+package com.Leandro.ProjetoBiblioteca.Controller;
 
 import com.Leandro.ProjetoBiblioteca.Model.Cliente;
 import com.Leandro.ProjetoBiblioteca.Service.ClienteService;

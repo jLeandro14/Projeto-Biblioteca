@@ -1,4 +1,4 @@
-package com.Leandro.ProjetoBiblioteca;
+package com.Leandro.ProjetoBiblioteca.Controller;
 
 import com.Leandro.ProjetoBiblioteca.Model.Livro;
 import com.Leandro.ProjetoBiblioteca.Service.LivroService;
@@ -15,12 +15,12 @@ public class LivroController {
     this.livroService = livroService;
   }
 
-  @GetMapping("/livros")
+  @GetMapping("/livro")
     public List<Livro> listarLivros(){
       return livroService.livros();
   }
 
-  @GetMapping("/livros/{id}")
+  @GetMapping("/livro/{id}")
   public Livro buscarPorId(@PathVariable int id){
     return livroService.buscarId(id);
   }
@@ -30,22 +30,22 @@ public class LivroController {
 //    return livroService.buscaPorTitulo(palavra);
 //  }
 
-  @PostMapping("/livros")
+  @PostMapping("/livro")
   public Livro adicionarLivro(@RequestBody Livro livro){
     return livroService.adicionarLivro(livro);
   }
 
-  @DeleteMapping("/livros/{id}")
+  @DeleteMapping("/livro/{id}")
   public void deletarLivro(@PathVariable int id){
     livroService.removerLivro(id);
   }
-  @GetMapping("/livros/buscar/{titulo}")
-  public Livro buscarPorTitulo(@PathVariable String titulo){
+  @GetMapping("/livro/buscar/{titulo}")
+  public List<Livro> buscarPorTitulo(@PathVariable String titulo){
     return livroService.buscaPorTitulo(titulo);
   }
 
-  @PutMapping("/livros/atualizarLivro/{id}")
+  @PutMapping("/livro/atualizarLivro/{id}")
   public Livro atualizarLivro (@PathVariable int id, @RequestBody Livro livro){
-    return livroService.atualizarLivro(id, livro.getTitulo(), livro.getAutor(), livro.getEditora());
+    return livroService.atualizarLivro(id, livro);
   }
 }

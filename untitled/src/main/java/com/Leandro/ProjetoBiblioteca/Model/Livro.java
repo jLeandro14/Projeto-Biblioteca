@@ -1,9 +1,6 @@
 package com.Leandro.ProjetoBiblioteca.Model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
@@ -12,7 +9,7 @@ import java.time.LocalDate;
 public class Livro {
 
     @Id
-    @GeneretedValue(strategy = GenerationValue.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column
     private int id;
 

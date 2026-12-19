@@ -41,14 +41,12 @@ public class LivroService {
     */
 
             //verifica titulo
-            Optional<Livro> livroDuplicado = jpaLivro.findByTitulo(livro.getTitulo());
 
-            if (livroDuplicado != null){
+            if (jpaLivro.findByTitulo(livro.getTitulo()).isPresent()){
                 throw new ErroValorNaoEncontrado("Titulo já existente");
             }
 
-            jpaLivro.save(livro);
-            return livro;
+            return jpaLivro.save(livro);
         }
 
     // METODO PARA REMOVER LIVRO
@@ -63,23 +61,24 @@ public class LivroService {
             throw new ErroValorNaoEncontrado("Livro não encontrado");
         }*/
 
-        if (!jpaLivro.existsById((long) id)) {
+        if (!jpaLivro.existsById(id)) {
             throw new RuntimeException("Livro não encontrado");
         }
 
-        jpaLivro.deleteById((long) id);
+        jpaLivro.deleteById(id);
 
     }
 
     // BUSCAR LIVRO POR TITULO
 
-    public Livro buscaPorTitulo(String palavra){
+    public List<Livro> buscaPorTitulo(String palavra){
        /* Map<Integer, Livro> livro = repositoryLivro.carregar();
 
             return livro.values().stream().filter(t -> t.getTitulo().toLowerCase()
                  .contains(palavra.toLowerCase().trim()))
                       .collect(Collectors.toList());*/
-        return repositoryLivro.buscarTitulo(palavra);
+        //return repositoryLivro.buscarTitulo(palavra);
+        return jpaLivro.findByTituloContaining(palavra);
 
     }
 
@@ -90,26 +89,28 @@ public class LivroService {
     }
 
     public Livro buscarId(int id){
-        var valor = repositoryLivro.buscarPorId(id);
-
-        if (valor == null){
-            throw new ErroValorNaoEncontrado("Id invalido");
-        }
-        return valor;
+//        var valor = repositoryLivro.buscarPorId(id);
+//
+//        if (valor == null){
+//            throw new ErroValorNaoEncontrado("Id invalido");
+//        }
+        return jpaLivro.findById(id).orElseThrow(() -> new ErroValorNaoEncontrado("Id nao encontrado")) ;
     }
 
-    public Livro atualizarLivro(int id, String titulo, String autor, String editora){
-        Livro livro = repositoryLivro.buscarPorId(id);
+    public Livro atualizarLivro(int id, Livro livroAtualizado) {
+//        Livro livro = repositoryLivro.buscarPorId(id);
+//
+//        if (livro == null){
+//            throw new ErroValorNaoEncontrado("Id invalido");
+//        }
 
-        if (livro == null){
-            throw new ErroValorNaoEncontrado("Id invalido");
-        }
+        Livro livro = jpaLivro.findById(id).orElseThrow(() -> new ErroValorNaoEncontrado("Verificar cod"));
 
-        livro.setTitulo(titulo);
-        livro.setAutor(autor);
-        livro.setEditora(editora);
+        livro.setTitulo(livroAtualizado.getTitulo());
+        livro.setAutor(livroAtualizado.getAutor());
+        livro.setEditora(livroAtualizado.getEditora());
+        livro.setDataLancamento(livroAtualizado.getDataLancamento());
 
-        repositoryLivro.atualizarLivro(livro);
-        return livro;
+        return jpaLivro.save(livro);
     }
 }
