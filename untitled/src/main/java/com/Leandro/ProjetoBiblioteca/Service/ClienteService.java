@@ -4,22 +4,28 @@ import com.Leandro.ProjetoBiblioteca.Exception.ErroDuplicidade;
 import com.Leandro.ProjetoBiblioteca.Exception.ErroValorNaoEncontrado;
 import com.Leandro.ProjetoBiblioteca.Model.Cliente;
 import com.Leandro.ProjetoBiblioteca.Model.Endereco;
-import com.Leandro.ProjetoBiblioteca.Repository.RepositoryCliente;
 import com.Leandro.ProjetoBiblioteca.Repository.RepositoryEndereco;
+import com.Leandro.ProjetoBiblioteca.Repository.RepositoryJpaCliente;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ClienteService {
 
-    private RepositoryCliente repositoryCliente = new RepositoryCliente();
-    private RepositoryEndereco  repositoryEndereco = new RepositoryEndereco();
+    private RepositoryEndereco repositoryEndereco = new RepositoryEndereco();
     private EnderecoService enderecoService = new EnderecoService();
+    private final RepositoryJpaCliente jpaCliente;
+
+    public ClienteService(RepositoryJpaCliente jpaCliente) {
+        this.jpaCliente = jpaCliente;
+    }
+
 
     //  ADICIONAR CLIENTE COM VALIDAÇÃO DE CPF DUPLICADO
 
-    public Cliente adicionarCliente(Cliente cliente){
+    public Cliente adicionarCliente(Cliente cliente) {
 //        Map<Integer, Cliente> clientes = repositoryCliente.carregar();
 //
 //        boolean duplicado = clientes.values().stream()
@@ -28,43 +34,57 @@ public class ClienteService {
 //    if (duplicado){
 //        throw new ErroDuplicidade();
 //        }
-        boolean existe = repositoryCliente.bucarCpf(cliente.getCpf());
-        if (existe) {
-            throw new ErroDuplicidade();
-        }
+//        boolean existe = repositoryCliente.bucarCpf(cliente.getCpf());
+//        if (existe) {
+//            throw new ErroDuplicidade();
+//        }
 //
 //    int id = repositoryCliente.gerarID();
 //    cliente.setId(id);
 //    clientes.put(id, cliente);
-        repositoryCliente.salvar(cliente);
 
-        return cliente;
+        // METODO DE SALVAR USANDO SPRING JPA
+
+        jpaCliente.findByIdCpf(cliente.getCpf()).orElseThrow(() -> new ErroDuplicidade());
+
+        return jpaCliente.save(cliente);
     }
 
     //  REMOVER CLIENTE A PARTIR DO ID
 
-    public void removerCliente(int id){
-        boolean removeu = repositoryCliente.deletar(id);
-        if (!removeu){
-            throw new ErroValorNaoEncontrado("Id invalido");
-        }
+    public void removerCliente(int id) {
+//        boolean removeu = repositoryCliente.deletar(id);
+//        if (!removeu){
+//            throw new ErroValorNaoEncontrado("Id invalido");
+//        }
+        jpaCliente.findById(id).orElseThrow(() ->
+                new ErroValorNaoEncontrado("Id não localizado, verifique id"));
+
+        jpaCliente.deleteById(id);
+
     }
 
     //  LISTAR CLIENTES
 
     public List<Cliente> listarClientes() {
-        return repositoryCliente.listar();
+//        return repositoryCliente.listar();
+
+        return jpaCliente.findAll();
     }
 
     // ATUALIZAR ENDERECO
 
-    public Cliente atualizarEndereco(int id, String cep, String numero, String complemento){
+    public Cliente atualizarEndereco(int id, String cep, String numero, String complemento) {
 
-        Cliente cliente = repositoryCliente.buscarPorId(id);
+//        Cliente cliente = repositoryCliente.buscarPorId(id);
+//
+//        if (cliente == null) {
+//            throw new RuntimeException("Cliente não encontrado.");
+//        }
+//
 
-        if (cliente == null) {
-            throw new RuntimeException("Cliente não encontrado.");
-        }
+        Cliente cliente = jpaCliente.findById(id).orElseThrow(() ->
+                new ErroValorNaoEncontrado("Id não localizado, verifique id"));
 
         Endereco endereco = cliente.getEndereco();
 
@@ -86,13 +106,17 @@ public class ClienteService {
 
     }
 
-    public Cliente buscarId(int id){
-        Cliente cliente = repositoryCliente.buscarPorId(id);
+    public Cliente buscarId(int id) {
+//        Cliente cliente = repositoryCliente.buscarPorId(id);
+//
+//        if (cliente == null) {
+//            throw new ErroValorNaoEncontrado("Id inexistente");
+//        }
+//        return cliente;
+//    }
 
-        if (cliente == null) {
-            throw new ErroValorNaoEncontrado("Id inexistente");
-        }
-        return cliente;
+        return jpaCliente.findById(id).orElseThrow(() ->
+                new ErroValorNaoEncontrado("Id não localizado, verifique id"));
+
     }
-
 }

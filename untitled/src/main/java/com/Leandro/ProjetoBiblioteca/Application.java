@@ -1,4 +1,4 @@
-package com.Leandro.ProjetoBiblioteca.Main;
+package com.Leandro.ProjetoBiblioteca;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

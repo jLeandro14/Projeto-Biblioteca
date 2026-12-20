@@ -24,6 +24,7 @@ public List<Cliente> clientes(){
     public Cliente buscarId(@PathVariable int id){
         return clienteService.buscarId(id);
 }
+
 @PostMapping("/clientes")
 public Cliente cliente(@RequestBody Cliente cliente){
         return clienteService.adicionarCliente(cliente);
