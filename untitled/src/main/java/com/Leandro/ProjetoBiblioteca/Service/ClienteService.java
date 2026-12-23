@@ -4,22 +4,24 @@ import com.Leandro.ProjetoBiblioteca.Exception.ErroDuplicidade;
 import com.Leandro.ProjetoBiblioteca.Exception.ErroValorNaoEncontrado;
 import com.Leandro.ProjetoBiblioteca.Model.Cliente;
 import com.Leandro.ProjetoBiblioteca.Model.Endereco;
-import com.Leandro.ProjetoBiblioteca.Repository.RepositoryEndereco;
 import com.Leandro.ProjetoBiblioteca.Repository.RepositoryJpaCliente;
+import com.Leandro.ProjetoBiblioteca.Repository.RepositoryJpaEndereco;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
-import java.util.Optional;
+
 
 @Service
 public class ClienteService {
 
-    private RepositoryEndereco repositoryEndereco = new RepositoryEndereco();
-    private EnderecoService enderecoService = new EnderecoService();
+//    private RepositoryEndereco repositoryEndereco = new RepositoryEndereco();
+    private final RepositoryJpaEndereco jpaEndereco;
+    private final EnderecoService enderecoService;
     private final RepositoryJpaCliente jpaCliente;
 
-    public ClienteService(RepositoryJpaCliente jpaCliente) {
+    public ClienteService(RepositoryJpaCliente jpaCliente, EnderecoService enderecoService, RepositoryJpaEndereco jpaEndereco) {
         this.jpaCliente = jpaCliente;
+        this.enderecoService = enderecoService;
+        this.jpaEndereco = jpaEndereco;
     }
 
 
@@ -45,7 +47,9 @@ public class ClienteService {
 
         // METODO DE SALVAR USANDO SPRING JPA
 
-        jpaCliente.findByIdCpf(cliente.getCpf()).orElseThrow(() -> new ErroDuplicidade());
+        if (jpaCliente.existsByCpf(cliente.getCpf())){
+            throw new ErroDuplicidade();
+        }
 
         return jpaCliente.save(cliente);
     }
@@ -90,8 +94,6 @@ public class ClienteService {
 
         Endereco endereco1 = enderecoService.atualizarCep(cep);
 
-        System.out.println(endereco1);
-
         endereco.setCep(cep);
         endereco.setLogradouro(endereco1.getLogradouro());
         endereco.setBairro(endereco1.getBairro());
@@ -100,7 +102,7 @@ public class ClienteService {
         endereco.setComplemento(complemento);
         System.out.println(endereco);
 
-        repositoryEndereco.atualizarEndereco(endereco);
+        enderecoService.atualizarEndereco(endereco);
 
         return cliente;
 

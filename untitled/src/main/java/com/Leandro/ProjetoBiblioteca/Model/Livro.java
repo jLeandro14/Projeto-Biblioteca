@@ -1,6 +1,7 @@
 package com.Leandro.ProjetoBiblioteca.Model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.NotFound;
 
 import java.time.LocalDate;
 
@@ -10,10 +11,10 @@ public class Livro {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column
+    @Column(unique = true)
     private int id;
 
-    @Column
+    @Column(nullable = false)
     private String titulo;
 
     @Column
@@ -22,7 +23,7 @@ public class Livro {
     @Column
     private String editora;
 
-    @Column
+    @Column(name = "dataLancamento")
     private LocalDate dataLancamento;
 
     public Livro(String titulo, String autor, String editora, LocalDate dataLancamento) {

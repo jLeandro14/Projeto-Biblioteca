@@ -7,5 +7,7 @@ import java.util.Optional;
 
 public interface RepositoryJpaCliente extends JpaRepository<Cliente, Integer> {
 
-    Optional<Cliente> findByIdCpf(String cpf);
+    Optional<Cliente> findByCpf(String cpf);
+
+    boolean existsByCpf(String cpf);
 }

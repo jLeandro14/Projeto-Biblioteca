@@ -1,13 +1,32 @@
 package com.Leandro.ProjetoBiblioteca.Model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table( name ="Endereco")
 public class Endereco {
 
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @Column
     private int id;
+
+    @Column
     private String cep;
+
+    @Column
     private String logradouro;
+
+    @Column
     private String bairro;
+
+    @Column
     private String localidade;
+
+    @Column
     private String complemento;
+
+    @Column
     private String numero;
 
     public Endereco(String cep, String complemento, String numero) {

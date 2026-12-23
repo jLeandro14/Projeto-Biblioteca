@@ -1,16 +1,33 @@
 package com.Leandro.ProjetoBiblioteca.Model;
 
 import com.Leandro.ProjetoBiblioteca.Exception.ErroDocumentoInvalido;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "cliente")
 public class Cliente {
 
+    @Column(unique = true)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private String nome;
-    private Endereco endereco;
+
+    @Column(unique = true, nullable = false, length = 11)
     private String cpf;
+
+    @Column
+    private String nome;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "endereco_id")
+    private Endereco endereco;
+
+    @Column(name = "dataNascimento")
     private LocalDate dataNascimento;
+
+    protected Cliente(){}
 
     public Cliente(String nome, Endereco endereco, String cpf, LocalDate dataNascimento) {
         this.nome = nome;
